@@ -2,20 +2,21 @@
 
 :root {
   --bg-primary: #0a0a0f;
-  --bg-secondary: #12121a;
-  --bg-card: #16161f;
-  --bg-elevated: #1c1c28;
-  --text-primary: #f0f0f5;
-  --text-secondary: #9494a8;
-  --text-muted: #5a5a6e;
-  --accent-cyan: #00d4ff;
-  --accent-teal: #00ffc8;
-  --accent-gold: #ffd700;
+  --bg-secondary: #111827;
+  --bg-card: #1f2937;
+  --bg-elevated: #374151;
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --accent-red: #dc2626;
+  --accent-crimson: #b91c1c;
+  --accent-gold: #f59e0b;
+  --accent-amber: #d97706;
   --accent-purple: #a855f7;
-  --accent-red: #ff4757;
-  --accent-green: #00ff88;
-  --border-color: #2a2a3a;
-  --glass-bg: rgba(22, 22, 31, 0.8);
+  --accent-blood: #7f1d1d;
+  --accent-green: #10b981;
+  --border-color: #374151;
+  --glass-bg: rgba(31, 41, 55, 0.8);
 }
 
 * {
