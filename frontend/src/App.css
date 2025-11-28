@@ -167,14 +167,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .grid-cell.completed {
-  background: var(--accent-cyan);
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  box-shadow: 0 0 15px rgba(220, 38, 38, 0.5);
 }
 
 .grid-cell.partial {
-  background: rgba(0, 212, 255, 0.3);
-  border-color: var(--accent-cyan);
+  background: rgba(220, 38, 38, 0.3);
+  border-color: var(--accent-red);
 }
 
 .grid-cell.missed {
