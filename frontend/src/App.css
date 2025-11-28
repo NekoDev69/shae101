@@ -326,12 +326,14 @@ h1, h2, h3, h4, h5, h6 {
   padding: 4px 12px;
   border-radius: 20px;
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.journal-gratitude { background: rgba(255, 212, 59, 0.2); color: #ffd43b; }
-.journal-mission { background: rgba(0, 212, 255, 0.2); color: #00d4ff; }
-.journal-accomplishment { background: rgba(0, 255, 136, 0.2); color: #00ff88; }
+.journal-gratitude { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
+.journal-mission { background: rgba(220, 38, 38, 0.2); color: #dc2626; }
+.journal-accomplishment { background: rgba(16, 185, 129, 0.2); color: #10b981; }
 .journal-diary { background: rgba(168, 85, 247, 0.2); color: #a855f7; }
 
 /* Share snapshot container */
