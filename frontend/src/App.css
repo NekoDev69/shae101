@@ -257,6 +257,8 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   gap: 12px;
+  font-weight: 600;
+  transition: all 0.2s;
 }
 
 .nav-item:hover {
@@ -265,9 +267,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .nav-item.active {
-  background: rgba(0, 212, 255, 0.1);
-  color: var(--accent-cyan);
-  border-left: 3px solid var(--accent-cyan);
+  background: rgba(220, 38, 38, 0.15);
+  color: var(--accent-red);
+  border-left: 4px solid var(--accent-red);
 }
 
 /* Skill card */
