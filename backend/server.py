@@ -597,12 +597,80 @@ async def get_grid_data(request: Request, year: int = None, month: int = None):
     return {"year": year, "month": month, "data": grid}
 
 # =========================
+# MOTIVATIONAL QUOTES
+# =========================
+
+class MotivationalQuote(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    quote: str
+    author: str = "Shae's Personal Library"
+    category: Optional[str] = "general"
+    created_at: str = Field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
+async def initialize_quotes():
+    """Initialize default motivational quotes if none exist"""
+    count = await db.quotes.count_documents({})
+    if count == 0:
+        default_quotes = [
+            {"quote": "Stop waiting for permission. You already have everything you need inside you.", "category": "action"},
+            {"quote": "Comfort is the enemy of progress. Embrace the grind.", "category": "discipline"},
+            {"quote": "Your excuses are just stories you tell yourself to avoid greatness.", "category": "accountability"},
+            {"quote": "Every champion was once a contender who refused to give up.", "category": "perseverance"},
+            {"quote": "The only person you should try to be better than is the person you were yesterday.", "category": "growth"},
+            {"quote": "Success isn't owned. It's leased, and rent is due every day.", "category": "consistency"},
+            {"quote": "Pain is temporary. Quitting lasts forever.", "category": "resilience"},
+            {"quote": "You don't get what you wish for. You get what you work for.", "category": "action"},
+            {"quote": "The difference between who you are and who you want to be is what you do.", "category": "action"},
+            {"quote": "Discipline is choosing between what you want now and what you want most.", "category": "discipline"},
+            {"quote": "Don't count the days. Make the days count.", "category": "productivity"},
+            {"quote": "The only way to prove you're a good sport is to lose.", "category": "resilience"},
+            {"quote": "Your life doesn't get better by chance. It gets better by change.", "category": "growth"},
+            {"quote": "If it doesn't challenge you, it won't change you.", "category": "growth"},
+            {"quote": "Be stronger than your strongest excuse.", "category": "accountability"},
+            {"quote": "The body achieves what the mind believes.", "category": "mindset"},
+            {"quote": "Make yourself proud.", "category": "motivation"},
+            {"quote": "You're not here to be average. You're here to be awesome.", "category": "motivation"},
+            {"quote": "Success is what comes after you stop making excuses.", "category": "accountability"},
+            {"quote": "The only bad workout is the one that didn't happen.", "category": "action"},
+        ]
+        
+        for quote_data in default_quotes:
+            quote = MotivationalQuote(**quote_data)
+            await db.quotes.insert_one(quote.model_dump())
+
+@api_router.get("/quotes")
+async def get_quotes(category: Optional[str] = None, limit: int = 20):
+    """Get motivational quotes"""
+    await initialize_quotes()
+    
+    query = {}
+    if category:
+        query["category"] = category
+    
+    quotes = await db.quotes.find(query, {"_id": 0}).to_list(limit)
+    return quotes
+
+@api_router.get("/quotes/random")
+async def get_random_quote():
+    """Get a random motivational quote"""
+    await initialize_quotes()
+    
+    pipeline = [{"$sample": {"size": 1}}]
+    quotes = await db.quotes.aggregate(pipeline).to_list(1)
+    
+    if quotes:
+        quote = quotes[0]
+        quote.pop("_id", None)
+        return quote
+    return {"quote": "Make today count.", "author": "Shae's Personal Library", "category": "general"}
+
+# =========================
 # ROOT ENDPOINT
 # =========================
 
 @api_router.get("/")
 async def root():
-    return {"message": "Habit Hero API", "version": "1.0.0"}
+    return {"message": "Self Accountability System API", "version": "1.0.0"}
 
 # Include router
 app.include_router(api_router)
