@@ -136,7 +136,7 @@ frontend:
     implemented: true
     working: true
     file: "/app/frontend/src/App.js"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
     needs_retesting: true
     status_history:
@@ -149,6 +149,12 @@ frontend:
       - working: true
         agent: "main"
         comment: "Applied better fix: removed initialized state tracking and processMessage from useEffect dependencies. Changed useEffect to run only once with empty dependency array to prevent double execution in React Strict Mode."
+      - working: false
+        agent: "user"
+        comment: "User confirmed chatbot still shows duplicate messages with screenshots"
+      - working: true
+        agent: "main"
+        comment: "FINAL FIX: Implemented ref-based tracking (hasInitialized.current) instead of state. Added useRef import and properly prevents double execution even in React Strict Mode. Ref persists across re-renders without triggering useEffect re-runs."
 
   - task: "Update Chatbot Language to Confident/Masculine"
     implemented: true
