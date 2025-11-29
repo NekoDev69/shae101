@@ -51,16 +51,15 @@ const OnboardingChat = ({ onComplete, userName }) => {
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [userData, setUserData] = useState({ name: userName || "", goals: "", problems: "" });
-  const [initialized, setInitialized] = useState(false);
 
   const chatFlow = [
-    { text: "Listen up. I'm Coach Shae, and I don't deal with quitters. You're here to dominate, not dabble.", delay: 1500 },
-    { text: "Before we forge your path to greatness, I need to know who I'm dealing with.", delay: 1500 },
-    { text: "What's your name, warrior?", input: "name", delay: 1000 },
-    { text: `{name}. Good. Now tell me—what are you building? What's the empire you're creating?`, input: "goals", delay: 1500 },
-    { text: "I can see the fire. Now tell me straight—what obstacles are in your way? What's holding you back from total domination?", input: "problems", delay: 1500 },
-    { text: "Perfect. I've got everything I need. Your weaknesses? We're turning them into weapons.", delay: 1500 },
-    { text: "The war for your potential starts NOW. Let's conquer.", delay: 1500, final: true }
+    { text: "Listen up. I'm Coach Shae—your accountability partner. You're here because mediocrity isn't an option.", delay: 1500 },
+    { text: "Before we build your system, I need intel. Who am I working with?", delay: 1500 },
+    { text: "What's your name?", input: "name", delay: 1000 },
+    { text: `{name}. Solid. Now—what are you building? What's the vision?`, input: "goals", delay: 1500 },
+    { text: "Crystal clear. Now, what's standing in your way? What patterns are you breaking?", input: "problems", delay: 1500 },
+    { text: "Perfect. I've got what I need. Your obstacles? We're turning them into stepping stones.", delay: 1500 },
+    { text: "Time to build your accountability system. Let's move.", delay: 1500, final: true }
   ];
 
   const processMessage = useCallback((index) => {
@@ -89,11 +88,8 @@ const OnboardingChat = ({ onComplete, userName }) => {
   }, [userData, onComplete]);
 
   useEffect(() => {
-    if (!initialized) {
-      setInitialized(true);
-      processMessage(0);
-    }
-  }, [initialized, processMessage]);
+    processMessage(0);
+  }, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
