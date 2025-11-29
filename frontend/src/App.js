@@ -51,6 +51,7 @@ const OnboardingChat = ({ onComplete, userName }) => {
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [userData, setUserData] = useState({ name: userName || "", goals: "", problems: "" });
+  const hasInitialized = useRef(false);
 
   const chatFlow = [
     { text: "Listen up. I'm Coach Shae—your accountability partner. You're here because mediocrity isn't an option.", delay: 1500 },
@@ -88,8 +89,11 @@ const OnboardingChat = ({ onComplete, userName }) => {
   }, [userData, onComplete]);
 
   useEffect(() => {
-    processMessage(0);
-  }, []);
+    if (!hasInitialized.current) {
+      hasInitialized.current = true;
+      processMessage(0);
+    }
+  }, [processMessage]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
