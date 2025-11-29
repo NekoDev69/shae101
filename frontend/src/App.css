@@ -83,11 +83,11 @@ h3 {
 
 /* Glow effects - More Aggressive */
 .glow-cyan {
-  box-shadow: 0 0 30px rgba(255, 69, 0, 0.4), 0 0 60px rgba(255, 69, 0, 0.2);
+  box-shadow: 0 0 30px rgba(196, 30, 58, 0.4), 0 0 60px rgba(196, 30, 58, 0.2);
 }
 
 .glow-teal {
-  box-shadow: 0 0 30px rgba(255, 107, 53, 0.4), 0 0 60px rgba(255, 107, 53, 0.2);
+  box-shadow: 0 0 30px rgba(139, 69, 19, 0.4), 0 0 60px rgba(139, 69, 19, 0.2);
 }
 
 .glow-gold {
@@ -95,7 +95,7 @@ h3 {
 }
 
 .glow-text-cyan {
-  text-shadow: 0 0 20px rgba(255, 69, 0, 0.8), 0 0 40px rgba(255, 69, 0, 0.4);
+  text-shadow: 0 0 20px rgba(196, 30, 58, 0.8), 0 0 40px rgba(196, 30, 58, 0.4);
 }
 
 /* Sharper card edges */
@@ -176,8 +176,8 @@ h3 {
 }
 
 @keyframes glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(255, 69, 0, 0.3); }
-  50% { box-shadow: 0 0 30px rgba(255, 69, 0, 0.5); }
+  0%, 100% { box-shadow: 0 0 20px rgba(196, 30, 58, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(196, 30, 58, 0.5); }
 }
 
 .animate-fade-in {
@@ -211,14 +211,14 @@ h3 {
 .grid-cell.completed {
   background: var(--accent-cyan);
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 20px rgba(255, 69, 0, 0.5), inset 0 0 10px rgba(255,255,255,0.2);
+  box-shadow: 0 0 20px rgba(196, 30, 58, 0.5), inset 0 0 10px rgba(255,255,255,0.2);
   animation: pulse-glow 2s ease-in-out infinite;
 }
 
 .grid-cell.partial {
-  background: rgba(255, 69, 0, 0.4);
+  background: rgba(196, 30, 58, 0.4);
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 10px rgba(255, 69, 0, 0.3);
+  box-shadow: 0 0 10px rgba(196, 30, 58, 0.3);
 }
 
 .grid-cell.missed {
@@ -229,10 +229,10 @@ h3 {
 
 @keyframes pulse-glow {
   0%, 100% { 
-    box-shadow: 0 0 20px rgba(255, 69, 0, 0.5), inset 0 0 10px rgba(255,255,255,0.2);
+    box-shadow: 0 0 20px rgba(196, 30, 58, 0.5), inset 0 0 10px rgba(255,255,255,0.2);
   }
   50% { 
-    box-shadow: 0 0 30px rgba(255, 69, 0, 0.7), inset 0 0 15px rgba(255,255,255,0.3);
+    box-shadow: 0 0 30px rgba(196, 30, 58, 0.7), inset 0 0 15px rgba(255,255,255,0.3);
   }
 }
 
@@ -261,7 +261,7 @@ h3 {
   height: 100%;
   background: linear-gradient(90deg, var(--accent-cyan), var(--accent-teal));
   border-radius: 4px;
-  box-shadow: 0 0 20px rgba(255, 69, 0, 0.5);
+  box-shadow: 0 0 20px rgba(196, 30, 58, 0.5);
   position: relative;
   overflow: hidden;
 }
@@ -345,7 +345,7 @@ h3 {
 
 .stat-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 30px rgba(255, 69, 0, 0.3);
+  box-shadow: 0 10px 30px rgba(196, 30, 58, 0.3);
 }
 
 .stat-card::before {
@@ -395,7 +395,7 @@ h3 {
   height: 100%;
   background: linear-gradient(90deg, #ff4500, #ff6b35);
   clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
-  box-shadow: 0 0 15px rgba(255, 69, 0, 0.6);
+  box-shadow: 0 0 15px rgba(196, 30, 58, 0.6);
 }
 
 /* Hexagonal stats */
@@ -413,7 +413,7 @@ h3 {
 
 .hex-stat:hover {
   transform: scale(1.1) rotate(5deg);
-  box-shadow: 0 0 30px rgba(255, 69, 0, 0.5);
+  box-shadow: 0 0 30px rgba(196, 30, 58, 0.5);
 }
 
 /* Combat-style divider */
@@ -452,7 +452,7 @@ h3 {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  text-shadow: 0 0 40px rgba(255, 69, 0, 0.5);
+  text-shadow: 0 0 40px rgba(196, 30, 58, 0.5);
   letter-spacing: -0.05em;
 }
 
@@ -510,11 +510,11 @@ h3 {
 }
 
 .nav-item.active {
-  background: rgba(255, 69, 0, 0.15);
+  background: rgba(196, 30, 58, 0.15);
   color: var(--accent-cyan);
   border-left: 4px solid var(--accent-cyan);
   font-weight: 600;
-  box-shadow: 0 0 20px rgba(255, 69, 0, 0.2);
+  box-shadow: 0 0 20px rgba(196, 30, 58, 0.2);
 }
 
 .nav-item.active::after {
@@ -586,7 +586,7 @@ h3 {
 }
 
 .journal-gratitude { background: rgba(255, 212, 59, 0.2); color: #ffd43b; }
-.journal-mission { background: rgba(255, 69, 0, 0.2); color: #ff4500; }
+.journal-mission { background: rgba(196, 30, 58, 0.2); color: #ff4500; }
 .journal-accomplishment { background: rgba(0, 255, 136, 0.2); color: #00ff88; }
 .journal-diary { background: rgba(168, 85, 247, 0.2); color: #a855f7; }
 
