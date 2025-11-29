@@ -49,17 +49,18 @@ const OnboardingChat = ({ onComplete, userName }) => {
   const [messages, setMessages] = useState([]);
   const [currentStep, setCurrentStep] = useState(0);
   const [inputValue, setInputValue] = useState("");
-  const [isTyping, setIsTyping] = useState(true);
+  const [isTyping, setIsTyping] = useState(false);
   const [userData, setUserData] = useState({ name: userName || "", goals: "", problems: "" });
+  const [initialized, setInitialized] = useState(false);
 
   const chatFlow = [
-    { text: "Welcome, warrior! I'm Coach Shae, your guide on this journey to greatness.", delay: 1500 },
-    { text: "Before we begin your transformation, I need to know who I'm working with.", delay: 1500 },
-    { text: "What should I call you, champion?", input: "name", delay: 1000 },
-    { text: `Excellent, {name}! Every hero has a quest. What are your main goals? What do you want to achieve?`, input: "goals", delay: 1500 },
-    { text: "I see the fire in your words. Now tell me - what dragons are you battling? What challenges hold you back?", input: "problems", delay: 1500 },
-    { text: "Perfect. I have everything I need to craft your path to victory.", delay: 1500 },
-    { text: "Your adventure begins NOW. Let's level up your life!", delay: 1500, final: true }
+    { text: "Listen up. I'm Coach Shae, and I don't deal with quitters. You're here to dominate, not dabble.", delay: 1500 },
+    { text: "Before we forge your path to greatness, I need to know who I'm dealing with.", delay: 1500 },
+    { text: "What's your name, warrior?", input: "name", delay: 1000 },
+    { text: `{name}. Good. Now tell me—what are you building? What's the empire you're creating?`, input: "goals", delay: 1500 },
+    { text: "I can see the fire. Now tell me straight—what obstacles are in your way? What's holding you back from total domination?", input: "problems", delay: 1500 },
+    { text: "Perfect. I've got everything I need. Your weaknesses? We're turning them into weapons.", delay: 1500 },
+    { text: "The war for your potential starts NOW. Let's conquer.", delay: 1500, final: true }
   ];
 
   const processMessage = useCallback((index) => {
@@ -72,7 +73,7 @@ const OnboardingChat = ({ onComplete, userName }) => {
     setTimeout(() => {
       let text = step.text;
       if (text.includes("{name}")) {
-        text = text.replace("{name}", userData.name || "champion");
+        text = text.replace("{name}", userData.name || "warrior");
       }
       
       setMessages(prev => [...prev, { role: "assistant", content: text }]);
@@ -85,11 +86,14 @@ const OnboardingChat = ({ onComplete, userName }) => {
       }
       setCurrentStep(index);
     }, delay);
-  }, [chatFlow, userData, onComplete]);
+  }, [userData, onComplete]);
 
   useEffect(() => {
-    processMessage(0);
-  }, []);
+    if (!initialized) {
+      setInitialized(true);
+      processMessage(0);
+    }
+  }, [initialized, processMessage]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
