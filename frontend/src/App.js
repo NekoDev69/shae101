@@ -1180,13 +1180,13 @@ const MentorView = ({ user, chatHistory, setChatHistory }) => {
               <Avatar className="w-24 h-24 ring-4 ring-[#00d4ff] mb-6">
                 <AvatarImage src={COACH_AVATAR} />
               </Avatar>
-              <h2 className="text-xl font-bold text-[#f0f0f5] mb-2">Hey {user.name}!</h2>
+              <h2 className="text-xl font-bold text-[#f0f0f5] mb-2">{user.name}. Ready to level up?</h2>
               <p className="text-[#9494a8] max-w-md">
-                I'm Coach Shae, your personal mentor. Ask me anything about your goals, 
-                need motivation, or want accountability check-ins. I'm here to help you level up!
+                I'm Coach Shae. I don't do excuses—I do results. Ask me anything about crushing your goals, 
+                staying disciplined, or dominating your competition. Let's talk strategy.
               </p>
               <div className="flex flex-wrap gap-2 mt-6 justify-center">
-                {["How can I stay consistent?", "Review my progress", "Give me motivation"].map((prompt, i) => (
+                {["How do I stay disciplined?", "Push me harder", "What's my next move?"].map((prompt, i) => (
                   <Button
                     key={i}
                     variant="outline"
