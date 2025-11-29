@@ -331,26 +331,43 @@ h3 {
   30% { transform: translateY(-8px); }
 }
 
-/* Nav active */
+/* Nav active - More aggressive styling */
 .nav-item {
   padding: 12px 16px;
-  border-radius: 8px;
+  border-radius: 6px;
   color: var(--text-secondary);
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  position: relative;
 }
 
 .nav-item:hover {
   background: var(--bg-elevated);
   color: var(--text-primary);
+  transform: translateX(4px);
 }
 
 .nav-item.active {
-  background: rgba(0, 212, 255, 0.1);
+  background: rgba(0, 212, 255, 0.15);
   color: var(--accent-cyan);
-  border-left: 3px solid var(--accent-cyan);
+  border-left: 4px solid var(--accent-cyan);
+  font-weight: 600;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-cyan);
 }
 
 /* Skill card */
