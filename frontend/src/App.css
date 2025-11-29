@@ -217,18 +217,50 @@ h3 {
   border-color: var(--border-color);
 }
 
-/* XP Bar */
+/* XP Bar - Enhanced visualization */
 .xp-bar {
-  height: 8px;
+  height: 12px;
   background: var(--bg-elevated);
-  border-radius: 4px;
+  border-radius: 6px;
   overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border-color);
+}
+
+.xp-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.1), transparent);
+  pointer-events: none;
 }
 
 .xp-bar-fill {
   height: 100%;
   background: linear-gradient(90deg, var(--accent-cyan), var(--accent-teal));
   border-radius: 4px;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.xp-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
 /* Chat bubble */
