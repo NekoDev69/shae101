@@ -216,7 +216,7 @@ const LandingPage = () => {
             <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#ff4500] to-[#ff6b35] flex items-center justify-center">
               <Sword className="w-6 h-6 text-black" />
             </div>
-            <span className="text-2xl font-bold font-['Space_Grotesk'] text-[#f0f0f5]">Habit Hero</span>
+            <span className="text-2xl font-bold font-['Space_Grotesk'] text-[#f0f0f5]">Self Accountability System</span>
           </div>
           <Button 
             data-testid="login-btn"
@@ -435,7 +435,7 @@ const Dashboard = ({ user, setUser, onLogout }) => {
           <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#ff4500] to-[#ff6b35] flex items-center justify-center">
             <Sword className="w-6 h-6 text-black" />
           </div>
-          <span className="text-xl font-bold font-['Space_Grotesk'] text-[#f0f0f5]">Habit Hero</span>
+          <span className="text-xl font-bold font-['Space_Grotesk'] text-[#f0f0f5]">Self Accountability System</span>
         </div>
       </div>
       
@@ -500,7 +500,7 @@ const Dashboard = ({ user, setUser, onLogout }) => {
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#ff4500] to-[#ff6b35] flex items-center justify-center">
             <Sword className="w-4 h-4 text-black" />
           </div>
-          <span className="text-lg font-bold font-['Space_Grotesk'] text-[#f0f0f5]">Habit Hero</span>
+          <span className="text-lg font-bold font-['Space_Grotesk'] text-[#f0f0f5]">Self Accountability System</span>
         </div>
         <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
           <SheetTrigger asChild>
@@ -661,7 +661,7 @@ const DashboardView = ({ user, tasks, setTasks, gridData, refreshUser }) => {
               <div className="mb-4">
                 <div className="inline-flex items-center gap-2 mb-2">
                   <Sword className="w-6 h-6 text-[#ff4500]" />
-                  <span className="text-xl font-bold text-[#f0f0f5] font-['Space_Grotesk']">Habit Hero</span>
+                  <span className="text-xl font-bold text-[#f0f0f5] font-['Space_Grotesk']">Self Accountability System</span>
                 </div>
               </div>
               <Avatar className="w-20 h-20 mx-auto mb-4 ring-2 ring-[#ffd700]">
@@ -1813,7 +1813,7 @@ function App() {
       <div className="min-h-screen bg-[#0a0a0f] flex items-center justify-center">
         <div className="text-center">
           <div className="w-16 h-16 rounded-full border-4 border-[#ff4500] border-t-transparent animate-spin mx-auto mb-4" />
-          <p className="text-[#9494a8]">Loading Habit Hero...</p>
+          <p className="text-[#9494a8]">Loading Self Accountability System...</p>
         </div>
       </div>
     );
