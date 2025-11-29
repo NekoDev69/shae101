@@ -422,6 +422,7 @@ const Dashboard = ({ user, setUser, onLogout }) => {
     { id: "dashboard", icon: Target, label: "Dashboard" },
     { id: "quests", icon: Sword, label: "Quests" },
     { id: "mentor", icon: MessageCircle, label: "AI Mentor" },
+    { id: "motivation", icon: Flame, label: "Motivation" },
     { id: "journal", icon: Scroll, label: "Journal" },
     { id: "skills", icon: Award, label: "Skills" },
     { id: "leaderboard", icon: Trophy, label: "Leaderboard" },
