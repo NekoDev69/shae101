@@ -643,8 +643,8 @@ const DashboardView = ({ user, tasks, setTasks, gridData, refreshUser }) => {
     <div data-testid="dashboard-view" className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-[#f0f0f5] font-['Space_Grotesk']">Welcome back, {user.name}!</h1>
-          <p className="text-[#9494a8]">Keep pushing forward, champion.</p>
+          <h1 className="text-3xl font-bold text-[#f0f0f5] font-['Space_Grotesk']">{user.name}, let's conquer today.</h1>
+          <p className="text-[#9494a8]">Every rep counts. Every decision matters. Dominate.</p>
         </div>
         <Dialog>
           <DialogTrigger asChild>
