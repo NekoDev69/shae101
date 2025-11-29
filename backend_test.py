@@ -7,8 +7,10 @@ Tests all backend endpoints including the new Motivation Quotes API
 import requests
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 import uuid
+import asyncio
+from motor.motor_asyncio import AsyncIOMotorClient
 
 # Load environment variables
 BACKEND_URL = "https://shae-experience.preview.emergentagent.com/api"
