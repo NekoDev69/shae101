@@ -223,7 +223,7 @@ const LandingPage = () => {
             onClick={handleLogin}
             className="bg-transparent border border-[#2a2a3a] hover:border-[#C41E3A] hover:bg-[#C41E3A]/10 text-[#f0f0f5]"
           >
-            Sign In
+            Enter Shae Experience
           </Button>
         </header>
 
