@@ -161,6 +161,9 @@ frontend:
       - working: true
         agent: "main"
         comment: "Updated all chatbot messages to be more confident, inspiring, direct and motivational. Changed from friendly to aggressive/dominant tone."
+      - working: true
+        agent: "main"
+        comment: "Refined chatbot language to be more professional yet charming. Toned down overly aggressive language while maintaining confident, motivational tone. Messages now focus on accountability and building systems."
 
   - task: "Add Motivation Tab and View"
     implemented: true
