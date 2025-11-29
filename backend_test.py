@@ -13,7 +13,7 @@ import asyncio
 from motor.motor_asyncio import AsyncIOMotorClient
 
 # Load environment variables
-BACKEND_URL = "https://shae-experience.preview.emergentagent.com/api"
+BACKEND_URL = "https://tracker-rebrand.preview.emergentagent.com/api"
 
 class HabitHeroTester:
     def __init__(self):

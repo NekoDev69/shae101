@@ -35,11 +35,11 @@ print('User ID: ' + userId);
 ## Step 2: Test Backend API
 ```bash
 # Test auth endpoint
-curl -X GET "https://shae-experience.preview.emergentagent.com/api/auth/me" \
+curl -X GET "https://tracker-rebrand.preview.emergentagent.com/api/auth/me" \
   -H "Authorization: Bearer YOUR_SESSION_TOKEN"
 
 # Test tasks endpoint
-curl -X GET "https://shae-experience.preview.emergentagent.com/api/tasks" \
+curl -X GET "https://tracker-rebrand.preview.emergentagent.com/api/tasks" \
   -H "Authorization: Bearer YOUR_SESSION_TOKEN"
 ```
 
@@ -54,5 +54,5 @@ await page.context.add_cookies([{
     "secure": true,
     "sameSite": "None"
 }]);
-await page.goto("https://shae-experience.preview.emergentagent.com");
+await page.goto("https://tracker-rebrand.preview.emergentagent.com");
 ```

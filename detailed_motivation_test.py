@@ -11,7 +11,7 @@ import uuid
 import asyncio
 from motor.motor_asyncio import AsyncIOMotorClient
 
-BACKEND_URL = "https://shae-experience.preview.emergentagent.com/api"
+BACKEND_URL = "https://tracker-rebrand.preview.emergentagent.com/api"
 
 async def setup_test_user():
     """Create a test user and session for detailed testing"""
