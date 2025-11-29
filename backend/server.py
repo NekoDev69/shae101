@@ -597,6 +597,89 @@ async def get_grid_data(request: Request, year: int = None, month: int = None):
     return {"year": year, "month": month, "data": grid}
 
 # =========================
+# MOTIVATION QUOTES ENDPOINT
+# =========================
+
+@api_router.get("/motivation")
+async def get_motivation_quotes(request: Request, category: Optional[str] = None):
+    """Get motivational quotes from Coach Shae's library"""
+    user = await get_current_user(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    # Shae's personal experience library of quotes
+    quotes = [
+        # Health Category
+        {
+            "id": "h1",
+            "category": "health",
+            "text": "Your body is your weapon. Sharpen it daily, or watch it rust into uselessness.",
+            "author": "Coach Shae"
+        },
+        {
+            "id": "h2",
+            "category": "health",
+            "text": "Pain is just weakness leaving your body. Embrace the grind, become unstoppable.",
+            "author": "Coach Shae"
+        },
+        {
+            "id": "h3",
+            "category": "health",
+            "text": "Every rep, every step, every meal—you're either building a fortress or letting it crumble. Choose wisely.",
+            "author": "Coach Shae"
+        },
+        # Business Category
+        {
+            "id": "b1",
+            "category": "business",
+            "text": "Winners take action while losers make excuses. Which one are you today?",
+            "author": "Coach Shae"
+        },
+        {
+            "id": "b2",
+            "category": "business",
+            "text": "Your empire isn't built in comfort. Get comfortable being uncomfortable.",
+            "author": "Coach Shae"
+        },
+        {
+            "id": "b3",
+            "category": "business",
+            "text": "Success isn't given—it's taken by those bold enough to demand it. Go take what's yours.",
+            "author": "Coach Shae"
+        },
+        {
+            "id": "b4",
+            "category": "business",
+            "text": "The market doesn't care about your feelings. Adapt, execute, dominate.",
+            "author": "Coach Shae"
+        },
+        # Mindset Category
+        {
+            "id": "m1",
+            "category": "mindset",
+            "text": "Your mind is either your greatest weapon or your worst enemy. Train it like you train your body.",
+            "author": "Coach Shae"
+        },
+        {
+            "id": "m2",
+            "category": "mindset",
+            "text": "Discipline is choosing what you want most over what you want now. Stay sharp.",
+            "author": "Coach Shae"
+        },
+        {
+            "id": "m3",
+            "category": "mindset",
+            "text": "Legends aren't born—they're forged in the fire of relentless pursuit. Keep burning.",
+            "author": "Coach Shae"
+        }
+    ]
+    
+    if category:
+        quotes = [q for q in quotes if q["category"] == category]
+    
+    return {"quotes": quotes, "total": len(quotes)}
+
+# =========================
 # ROOT ENDPOINT
 # =========================
 
