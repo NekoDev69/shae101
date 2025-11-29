@@ -121,13 +121,13 @@ const OnboardingChat = ({ onComplete, userName }) => {
         <Card className="bg-[#16161f] border-[#2a2a3a] overflow-hidden">
           <CardHeader className="border-b border-[#2a2a3a] pb-4">
             <div className="flex items-center gap-4">
-              <Avatar className="w-14 h-14 ring-2 ring-[#00d4ff]">
+              <Avatar className="w-14 h-14 ring-2 ring-[#ff4500]">
                 <AvatarImage src={COACH_AVATAR} alt="Coach Shae" />
-                <AvatarFallback className="bg-[#00d4ff] text-black">CS</AvatarFallback>
+                <AvatarFallback className="bg-[#ff4500] text-black">CS</AvatarFallback>
               </Avatar>
               <div>
                 <CardTitle className="text-[#f0f0f5] font-['Space_Grotesk']">Coach Shae</CardTitle>
-                <CardDescription className="text-[#00d4ff]">Your Personal Mentor</CardDescription>
+                <CardDescription className="text-[#ff4500]">Your Personal Mentor</CardDescription>
               </div>
             </div>
           </CardHeader>
@@ -173,13 +173,13 @@ const OnboardingChat = ({ onComplete, userName }) => {
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
                     placeholder={currentStepData.input === 'name' ? 'Enter your name...' : 'Type your response...'}
-                    className="bg-[#1c1c28] border-[#2a2a3a] text-[#f0f0f5] focus:border-[#00d4ff]"
+                    className="bg-[#1c1c28] border-[#2a2a3a] text-[#f0f0f5] focus:border-[#ff4500]"
                     autoFocus
                   />
                   <Button 
                     data-testid="onboarding-submit-btn"
                     type="submit" 
-                    className="bg-[#00d4ff] hover:bg-[#00b8e6] text-black"
+                    className="bg-[#ff4500] hover:bg-[#ff5722] text-black"
                   >
                     <Send className="w-4 h-4" />
                   </Button>
@@ -206,14 +206,14 @@ const LandingPage = () => {
     <div className="min-h-screen bg-[#0a0a0f] relative overflow-hidden">
       {/* Background effects */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(0,212,255,0.1)_0%,_transparent_50%)]" />
-      <div className="absolute top-20 left-20 w-72 h-72 bg-[#00d4ff] opacity-5 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 right-20 w-96 h-96 bg-[#00ffc8] opacity-5 rounded-full blur-3xl" />
+      <div className="absolute top-20 left-20 w-72 h-72 bg-[#ff4500] opacity-5 rounded-full blur-3xl" />
+      <div className="absolute bottom-20 right-20 w-96 h-96 bg-[#ff6b35] opacity-5 rounded-full blur-3xl" />
       
       <div className="relative z-10">
         {/* Header */}
         <header className="flex justify-between items-center p-6 max-w-7xl mx-auto">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#00d4ff] to-[#00ffc8] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#ff4500] to-[#ff6b35] flex items-center justify-center">
               <Sword className="w-6 h-6 text-black" />
             </div>
             <span className="text-2xl font-bold font-['Space_Grotesk'] text-[#f0f0f5]">Habit Hero</span>
@@ -221,7 +221,7 @@ const LandingPage = () => {
           <Button 
             data-testid="login-btn"
             onClick={handleLogin}
-            className="bg-transparent border border-[#2a2a3a] hover:border-[#00d4ff] hover:bg-[#00d4ff]/10 text-[#f0f0f5]"
+            className="bg-transparent border border-[#2a2a3a] hover:border-[#ff4500] hover:bg-[#ff4500]/10 text-[#f0f0f5]"
           >
             Sign In
           </Button>
@@ -235,12 +235,12 @@ const LandingPage = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <Badge className="bg-[#00d4ff]/10 text-[#00d4ff] border-[#00d4ff]/30 mb-6">
+              <Badge className="bg-[#ff4500]/10 text-[#ff4500] border-[#ff4500]/30 mb-6">
                 <Sparkles className="w-3 h-3 mr-1" /> Forge Your Dominance
               </Badge>
               <h1 className="text-5xl lg:text-6xl font-bold font-['Space_Grotesk'] text-[#f0f0f5] leading-tight mb-6">
                 Build Your Empire.
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00d4ff] to-[#00ffc8]"> Destroy Weakness.</span>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ff4500] to-[#ff6b35]"> Destroy Weakness.</span>
               </h1>
               <p className="text-lg text-[#9494a8] mb-8 max-w-lg">
                 Turn discipline into a weapon. AI-powered coaching meets RPG-level progression. 
@@ -250,7 +250,7 @@ const LandingPage = () => {
                 <Button 
                   data-testid="start-journey-btn"
                   onClick={handleLogin}
-                  className="bg-gradient-to-r from-[#00d4ff] to-[#00ffc8] text-black font-semibold text-lg px-8 py-6 hover:opacity-90"
+                  className="bg-gradient-to-r from-[#ff4500] to-[#ff6b35] text-black font-semibold text-lg px-8 py-6 hover:opacity-90"
                 >
                   Start Your Journey <ChevronRight className="ml-2" />
                 </Button>
@@ -259,11 +259,11 @@ const LandingPage = () => {
               {/* Stats */}
               <div className="flex gap-8 mt-12">
                 <div>
-                  <div className="text-3xl font-bold text-[#00d4ff] font-['Space_Grotesk']">10K+</div>
+                  <div className="text-3xl font-bold text-[#ff4500] font-['Space_Grotesk']">10K+</div>
                   <div className="text-sm text-[#9494a8]">Heroes Leveling Up</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-[#00ffc8] font-['Space_Grotesk']">500K+</div>
+                  <div className="text-3xl font-bold text-[#ff6b35] font-['Space_Grotesk']">500K+</div>
                   <div className="text-sm text-[#9494a8]">Quests Completed</div>
                 </div>
                 <div>
@@ -281,7 +281,7 @@ const LandingPage = () => {
               className="relative"
             >
               <Card className="bg-[#16161f] border-[#2a2a3a] p-6 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#00d4ff]/20 to-transparent rounded-bl-full" />
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#ff4500]/20 to-transparent rounded-bl-full" />
                 
                 <div className="flex items-center gap-4 mb-6">
                   <Avatar className="w-16 h-16 ring-2 ring-[#ffd700]">
@@ -297,7 +297,7 @@ const LandingPage = () => {
                 <div className="space-y-4 mb-6">
                   <div className="flex justify-between items-center">
                     <span className="text-[#9494a8]">Level 12</span>
-                    <span className="text-[#00d4ff] font-semibold">2,450 XP</span>
+                    <span className="text-[#ff4500] font-semibold">2,450 XP</span>
                   </div>
                   <Progress value={65} className="h-2 bg-[#1c1c28]" />
                 </div>
@@ -337,8 +337,8 @@ const LandingPage = () => {
             <h2 className="text-3xl font-bold text-center text-[#f0f0f5] font-['Space_Grotesk'] mb-12">Your Arsenal Awaits</h2>
             <div className="grid md:grid-cols-3 gap-6">
               {[
-                { icon: Target, title: "Quest System", desc: "Daily missions that level up your stats and unlock rewards", color: "#00d4ff" },
-                { icon: MessageCircle, title: "AI Mentor", desc: "Personal guidance from Coach Shae powered by AI", color: "#00ffc8" },
+                { icon: Target, title: "Quest System", desc: "Daily missions that level up your stats and unlock rewards", color: "#ff4500" },
+                { icon: MessageCircle, title: "AI Mentor", desc: "Personal guidance from Coach Shae powered by AI", color: "#ff6b35" },
                 { icon: Trophy, title: "Leaderboards", desc: "Compete globally and climb the ranks", color: "#ffd700" },
                 { icon: Scroll, title: "Digital Journal", desc: "Track gratitude, missions, and accomplishments", color: "#a855f7" },
                 { icon: Sword, title: "Skill Tree", desc: "Unlock weapons and skills linked to courses", color: "#ff6b6b" },
@@ -351,11 +351,11 @@ const LandingPage = () => {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
                 >
-                  <Card className="bg-[#16161f] border-[#2a2a3a] p-6 h-full hover:border-[#00d4ff]/50 cursor-pointer group">
+                  <Card className="bg-[#16161f] border-[#2a2a3a] p-6 h-full hover:border-[#ff4500]/50 cursor-pointer group">
                     <div className="w-12 h-12 rounded-lg mb-4 flex items-center justify-center" style={{ backgroundColor: `${feature.color}20` }}>
                       <feature.icon className="w-6 h-6" style={{ color: feature.color }} />
                     </div>
-                    <h3 className="text-lg font-semibold text-[#f0f0f5] mb-2 group-hover:text-[#00d4ff]">{feature.title}</h3>
+                    <h3 className="text-lg font-semibold text-[#f0f0f5] mb-2 group-hover:text-[#ff4500]">{feature.title}</h3>
                     <p className="text-[#9494a8] text-sm">{feature.desc}</p>
                   </Card>
                 </motion.div>
@@ -432,7 +432,7 @@ const Dashboard = ({ user, setUser, onLogout }) => {
     <div className="w-64 bg-[#12121a] border-r border-[#2a2a3a] h-screen flex flex-col">
       <div className="p-6">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#00d4ff] to-[#00ffc8] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#ff4500] to-[#ff6b35] flex items-center justify-center">
             <Sword className="w-6 h-6 text-black" />
           </div>
           <span className="text-xl font-bold font-['Space_Grotesk'] text-[#f0f0f5]">Habit Hero</span>
@@ -457,7 +457,7 @@ const Dashboard = ({ user, setUser, onLogout }) => {
         <div className="flex items-center gap-3 mb-4">
           <Avatar className="w-10 h-10">
             <AvatarImage src={user.picture} />
-            <AvatarFallback className="bg-[#00d4ff] text-black">{user.name?.[0]}</AvatarFallback>
+            <AvatarFallback className="bg-[#ff4500] text-black">{user.name?.[0]}</AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-[#f0f0f5] truncate">{user.name}</p>
@@ -480,7 +480,7 @@ const Dashboard = ({ user, setUser, onLogout }) => {
     return (
       <div className="min-h-screen bg-[#0a0a0f] flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 rounded-full border-4 border-[#00d4ff] border-t-transparent animate-spin mx-auto mb-4" />
+          <div className="w-16 h-16 rounded-full border-4 border-[#ff4500] border-t-transparent animate-spin mx-auto mb-4" />
           <p className="text-[#9494a8]">Loading your quest...</p>
         </div>
       </div>
@@ -497,7 +497,7 @@ const Dashboard = ({ user, setUser, onLogout }) => {
       {/* Mobile Header */}
       <div className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-[#12121a] border-b border-[#2a2a3a] p-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00d4ff] to-[#00ffc8] flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#ff4500] to-[#ff6b35] flex items-center justify-center">
             <Sword className="w-4 h-4 text-black" />
           </div>
           <span className="text-lg font-bold font-['Space_Grotesk'] text-[#f0f0f5]">Habit Hero</span>
@@ -630,7 +630,7 @@ const DashboardView = ({ user, tasks, setTasks, gridData, refreshUser }) => {
       cells.push(
         <div 
           key={day} 
-          className={`${cellClass} ${isToday ? 'ring-2 ring-[#00d4ff]' : ''}`}
+          className={`${cellClass} ${isToday ? 'ring-2 ring-[#ff4500]' : ''}`}
           title={`${dateStr}: ${completions} tasks`}
         />
       );
@@ -648,7 +648,7 @@ const DashboardView = ({ user, tasks, setTasks, gridData, refreshUser }) => {
         </div>
         <Dialog>
           <DialogTrigger asChild>
-            <Button data-testid="share-snapshot-btn" className="bg-[#00d4ff] hover:bg-[#00b8e6] text-black">
+            <Button data-testid="share-snapshot-btn" className="bg-[#ff4500] hover:bg-[#ff5722] text-black">
               <Share2 className="w-4 h-4 mr-2" /> Share Streak
             </Button>
           </DialogTrigger>
@@ -660,13 +660,13 @@ const DashboardView = ({ user, tasks, setTasks, gridData, refreshUser }) => {
             <div ref={snapshotRef} className="snapshot-container text-center">
               <div className="mb-4">
                 <div className="inline-flex items-center gap-2 mb-2">
-                  <Sword className="w-6 h-6 text-[#00d4ff]" />
+                  <Sword className="w-6 h-6 text-[#ff4500]" />
                   <span className="text-xl font-bold text-[#f0f0f5] font-['Space_Grotesk']">Habit Hero</span>
                 </div>
               </div>
               <Avatar className="w-20 h-20 mx-auto mb-4 ring-2 ring-[#ffd700]">
                 <AvatarImage src={user.picture} />
-                <AvatarFallback className="bg-[#00d4ff] text-black text-2xl">{user.name?.[0]}</AvatarFallback>
+                <AvatarFallback className="bg-[#ff4500] text-black text-2xl">{user.name?.[0]}</AvatarFallback>
               </Avatar>
               <h3 className="text-xl font-bold text-[#f0f0f5] mb-1">{user.name}</h3>
               <p className="text-[#9494a8] mb-4">Level {user.level} Hero</p>
@@ -677,14 +677,14 @@ const DashboardView = ({ user, tasks, setTasks, gridData, refreshUser }) => {
                   <div className="text-xs text-[#9494a8]">Day Streak</div>
                 </div>
                 <div className="text-center">
-                  <Zap className="w-8 h-8 mx-auto text-[#00d4ff] mb-1" />
-                  <div className="text-2xl font-bold text-[#00d4ff]">{user.xp}</div>
+                  <Zap className="w-8 h-8 mx-auto text-[#ff4500] mb-1" />
+                  <div className="text-2xl font-bold text-[#ff4500]">{user.xp}</div>
                   <div className="text-xs text-[#9494a8]">Total XP</div>
                 </div>
               </div>
             </div>
             <DialogFooter>
-              <Button onClick={generateSnapshot} className="w-full bg-[#00d4ff] hover:bg-[#00b8e6] text-black">
+              <Button onClick={generateSnapshot} className="w-full bg-[#ff4500] hover:bg-[#ff5722] text-black">
                 <Download className="w-4 h-4 mr-2" /> Download Snapshot
               </Button>
             </DialogFooter>
@@ -710,8 +710,8 @@ const DashboardView = ({ user, tasks, setTasks, gridData, refreshUser }) => {
         <Card className="bg-[#16161f] border-[#2a2a3a]">
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-lg bg-[#00d4ff]/20 flex items-center justify-center">
-                <Zap className="w-6 h-6 text-[#00d4ff]" />
+              <div className="w-12 h-12 rounded-lg bg-[#ff4500]/20 flex items-center justify-center">
+                <Zap className="w-6 h-6 text-[#ff4500]" />
               </div>
               <div>
                 <p className="text-2xl font-bold text-[#f0f0f5]">{user.xp}</p>
@@ -753,7 +753,7 @@ const DashboardView = ({ user, tasks, setTasks, gridData, refreshUser }) => {
         <CardContent className="p-4">
           <div className="flex justify-between items-center mb-2">
             <span className="text-[#9494a8]">Progress to Level {user.level + 1}</span>
-            <span className="text-[#00d4ff] font-semibold">{Math.floor(currentLevelXp)} / {xpForNextLevel} XP</span>
+            <span className="text-[#ff4500] font-semibold">{Math.floor(currentLevelXp)} / {xpForNextLevel} XP</span>
           </div>
           <div className="xp-bar">
             <motion.div 
@@ -819,23 +819,23 @@ const DashboardView = ({ user, tasks, setTasks, gridData, refreshUser }) => {
                       <div 
                         key={task.id}
                         data-testid={`task-${task.id}`}
-                        className={`flex items-center gap-3 p-3 rounded-lg border ${isCompleted ? 'bg-[#00d4ff]/10 border-[#00d4ff]/30' : 'bg-[#1c1c28] border-[#2a2a3a]'}`}
+                        className={`flex items-center gap-3 p-3 rounded-lg border ${isCompleted ? 'bg-[#ff4500]/10 border-[#ff4500]/30' : 'bg-[#1c1c28] border-[#2a2a3a]'}`}
                       >
                         <Checkbox
                           data-testid={`task-checkbox-${task.id}`}
                           checked={isCompleted}
                           onCheckedChange={() => !isCompleted && completeTask(task.id)}
                           disabled={isCompleted}
-                          className="border-[#2a2a3a] data-[state=checked]:bg-[#00d4ff] data-[state=checked]:border-[#00d4ff]"
+                          className="border-[#2a2a3a] data-[state=checked]:bg-[#ff4500] data-[state=checked]:border-[#ff4500]"
                         />
                         <div className="flex-1">
-                          <p className={`font-medium ${isCompleted ? 'text-[#00d4ff]' : 'text-[#f0f0f5]'}`}>{task.title}</p>
+                          <p className={`font-medium ${isCompleted ? 'text-[#ff4500]' : 'text-[#f0f0f5]'}`}>{task.title}</p>
                           <div className="flex items-center gap-2 mt-1">
                             <Badge variant="outline" className={`cat-${task.category} text-xs`}>{task.category}</Badge>
                             <span className="text-xs text-[#9494a8]">+{task.points} {task.stat_type}</span>
                           </div>
                         </div>
-                        {isCompleted && <CheckCircle2 className="w-5 h-5 text-[#00d4ff]" />}
+                        {isCompleted && <CheckCircle2 className="w-5 h-5 text-[#ff4500]" />}
                       </div>
                     );
                   })}
@@ -866,11 +866,11 @@ const DashboardView = ({ user, tasks, setTasks, gridData, refreshUser }) => {
               <span className="text-xs text-[#9494a8]">No activity</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 rounded bg-[#00d4ff]/30 border border-[#00d4ff]" />
+              <div className="w-4 h-4 rounded bg-[#ff4500]/30 border border-[#ff4500]" />
               <span className="text-xs text-[#9494a8]">Partial</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 rounded bg-[#00d4ff]" />
+              <div className="w-4 h-4 rounded bg-[#ff4500]" />
               <span className="text-xs text-[#9494a8]">Complete</span>
             </div>
           </div>
@@ -951,7 +951,7 @@ const QuestsView = ({ tasks, setTasks, refreshUser, setGridData }) => {
         </div>
         <Dialog open={isCreating} onOpenChange={setIsCreating}>
           <DialogTrigger asChild>
-            <Button data-testid="create-quest-btn" className="bg-[#00d4ff] hover:bg-[#00b8e6] text-black">
+            <Button data-testid="create-quest-btn" className="bg-[#ff4500] hover:bg-[#ff5722] text-black">
               <Plus className="w-4 h-4 mr-2" /> New Quest
             </Button>
           </DialogTrigger>
@@ -1025,7 +1025,7 @@ const QuestsView = ({ tasks, setTasks, refreshUser, setGridData }) => {
                   step="5"
                   value={newTask.points}
                   onChange={(e) => setNewTask({ ...newTask, points: parseInt(e.target.value) })}
-                  className="w-full accent-[#00d4ff]"
+                  className="w-full accent-[#ff4500]"
                 />
               </div>
             </div>
@@ -1033,7 +1033,7 @@ const QuestsView = ({ tasks, setTasks, refreshUser, setGridData }) => {
               <Button variant="outline" onClick={() => setIsCreating(false)} className="border-[#2a2a3a] text-[#9494a8]">
                 Cancel
               </Button>
-              <Button data-testid="save-quest-btn" onClick={createTask} className="bg-[#00d4ff] hover:bg-[#00b8e6] text-black">
+              <Button data-testid="save-quest-btn" onClick={createTask} className="bg-[#ff4500] hover:bg-[#ff5722] text-black">
                 Create Quest
               </Button>
             </DialogFooter>
@@ -1043,7 +1043,7 @@ const QuestsView = ({ tasks, setTasks, refreshUser, setGridData }) => {
 
       <Tabs defaultValue="all" className="w-full">
         <TabsList className="bg-[#16161f] border border-[#2a2a3a]">
-          <TabsTrigger value="all" className="data-[state=active]:bg-[#00d4ff] data-[state=active]:text-black">All</TabsTrigger>
+          <TabsTrigger value="all" className="data-[state=active]:bg-[#ff4500] data-[state=active]:text-black">All</TabsTrigger>
           <TabsTrigger value="health" className="data-[state=active]:bg-[#51cf66] data-[state=active]:text-black">Health</TabsTrigger>
           <TabsTrigger value="business" className="data-[state=active]:bg-[#4dabf7] data-[state=active]:text-black">Business</TabsTrigger>
           <TabsTrigger value="mindset" className="data-[state=active]:bg-[#a855f7] data-[state=active]:text-black">Mindset</TabsTrigger>
@@ -1068,7 +1068,7 @@ const QuestsView = ({ tasks, setTasks, refreshUser, setGridData }) => {
                     <Card 
                       key={task.id}
                       data-testid={`quest-card-${task.id}`}
-                      className={`bg-[#16161f] border-[#2a2a3a] ${isCompleted ? 'border-[#00d4ff] glow-cyan' : ''}`}
+                      className={`bg-[#16161f] border-[#2a2a3a] ${isCompleted ? 'border-[#ff4500] glow-cyan' : ''}`}
                     >
                       <CardContent className="p-4">
                         <div className="flex justify-between items-start mb-3">
@@ -1082,7 +1082,7 @@ const QuestsView = ({ tasks, setTasks, refreshUser, setGridData }) => {
                             <Trash2 className="w-4 h-4" />
                           </Button>
                         </div>
-                        <h3 className={`text-lg font-semibold mb-2 ${isCompleted ? 'text-[#00d4ff]' : 'text-[#f0f0f5]'}`}>
+                        <h3 className={`text-lg font-semibold mb-2 ${isCompleted ? 'text-[#ff4500]' : 'text-[#f0f0f5]'}`}>
                           {task.title}
                         </h3>
                         {task.description && (
@@ -1095,14 +1095,14 @@ const QuestsView = ({ tasks, setTasks, refreshUser, setGridData }) => {
                             </span>
                           </div>
                           {isCompleted ? (
-                            <Badge className="bg-[#00d4ff]/20 text-[#00d4ff] border-[#00d4ff]">
+                            <Badge className="bg-[#ff4500]/20 text-[#ff4500] border-[#ff4500]">
                               <CheckCircle2 className="w-3 h-3 mr-1" /> Done
                             </Badge>
                           ) : (
                             <Button
                               data-testid={`complete-quest-${task.id}`}
                               size="sm"
-                              className="bg-[#00d4ff] hover:bg-[#00b8e6] text-black"
+                              className="bg-[#ff4500] hover:bg-[#ff5722] text-black"
                               onClick={() => completeTask(task.id)}
                             >
                               Complete
@@ -1163,9 +1163,9 @@ const MentorView = ({ user, chatHistory, setChatHistory }) => {
   return (
     <div data-testid="mentor-view" className="h-[calc(100vh-8rem)] flex flex-col">
       <div className="flex items-center gap-4 mb-6">
-        <Avatar className="w-14 h-14 ring-2 ring-[#00d4ff]">
+        <Avatar className="w-14 h-14 ring-2 ring-[#ff4500]">
           <AvatarImage src={COACH_AVATAR} alt="Coach Shae" />
-          <AvatarFallback className="bg-[#00d4ff] text-black">CS</AvatarFallback>
+          <AvatarFallback className="bg-[#ff4500] text-black">CS</AvatarFallback>
         </Avatar>
         <div>
           <h1 className="text-2xl font-bold text-[#f0f0f5] font-['Space_Grotesk']">Coach Shae</h1>
@@ -1177,7 +1177,7 @@ const MentorView = ({ user, chatHistory, setChatHistory }) => {
         <ScrollArea ref={scrollRef} className="flex-1 p-4">
           {chatHistory.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-8">
-              <Avatar className="w-24 h-24 ring-4 ring-[#00d4ff] mb-6">
+              <Avatar className="w-24 h-24 ring-4 ring-[#ff4500] mb-6">
                 <AvatarImage src={COACH_AVATAR} />
               </Avatar>
               <h2 className="text-xl font-bold text-[#f0f0f5] mb-2">{user.name}. Ready to level up?</h2>
@@ -1190,7 +1190,7 @@ const MentorView = ({ user, chatHistory, setChatHistory }) => {
                   <Button
                     key={i}
                     variant="outline"
-                    className="border-[#2a2a3a] text-[#9494a8] hover:border-[#00d4ff] hover:text-[#00d4ff]"
+                    className="border-[#2a2a3a] text-[#9494a8] hover:border-[#ff4500] hover:text-[#ff4500]"
                     onClick={() => setMessage(prompt)}
                   >
                     {prompt}
@@ -1233,13 +1233,13 @@ const MentorView = ({ user, chatHistory, setChatHistory }) => {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Ask Coach Shae anything..."
-              className="bg-[#1c1c28] border-[#2a2a3a] text-[#f0f0f5] focus:border-[#00d4ff]"
+              className="bg-[#1c1c28] border-[#2a2a3a] text-[#f0f0f5] focus:border-[#ff4500]"
               disabled={isLoading}
             />
             <Button 
               data-testid="mentor-send-btn"
               type="submit" 
-              className="bg-[#00d4ff] hover:bg-[#00b8e6] text-black"
+              className="bg-[#ff4500] hover:bg-[#ff5722] text-black"
               disabled={isLoading || !message.trim()}
             >
               <Send className="w-4 h-4" />
@@ -1285,7 +1285,7 @@ const MotivationView = ({ user }) => {
   }, []);
 
   const categories = [
-    { id: "all", label: "All Weapons", icon: Sword, color: "#00d4ff" },
+    { id: "all", label: "All Weapons", icon: Sword, color: "#ff4500" },
     { id: "health", label: "Physical", icon: Dumbbell, color: "#ff6b6b" },
     { id: "business", label: "Empire", icon: Trophy, color: "#4dabf7" },
     { id: "mindset", label: "Mental", icon: Brain, color: "#a855f7" },
@@ -1298,7 +1298,7 @@ const MotivationView = ({ user }) => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <div className="w-16 h-16 rounded-full border-4 border-[#00d4ff] border-t-transparent animate-spin" />
+        <div className="w-16 h-16 rounded-full border-4 border-[#ff4500] border-t-transparent animate-spin" />
       </div>
     );
   }
@@ -1312,17 +1312,17 @@ const MotivationView = ({ user }) => {
 
       {/* Daily Quote Hero */}
       {dailyQuote && (
-        <Card className="bg-gradient-to-br from-[#16161f] to-[#1c1c28] border-[#00d4ff] border-2 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#00d4ff] opacity-5 rounded-full blur-3xl" />
+        <Card className="bg-gradient-to-br from-[#16161f] to-[#1c1c28] border-[#ff4500] border-2 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#ff4500] opacity-5 rounded-full blur-3xl" />
           <CardContent className="p-8 relative z-10">
-            <Badge className="bg-[#00d4ff]/20 text-[#00d4ff] border-[#00d4ff] mb-4">
+            <Badge className="bg-[#ff4500]/20 text-[#ff4500] border-[#ff4500] mb-4">
               <Sparkles className="w-3 h-3 mr-1" /> Daily Power
             </Badge>
             <blockquote className="text-2xl font-bold text-[#f0f0f5] mb-4 leading-relaxed font-['Space_Grotesk']">
               "{dailyQuote.text}"
             </blockquote>
             <div className="flex items-center justify-between">
-              <p className="text-[#00d4ff] font-semibold">— {dailyQuote.author}</p>
+              <p className="text-[#ff4500] font-semibold">— {dailyQuote.author}</p>
               <Badge variant="outline" className={`cat-${dailyQuote.category}`}>
                 {dailyQuote.category}
               </Badge>
@@ -1338,8 +1338,8 @@ const MotivationView = ({ user }) => {
           return (
             <Card
               key={cat.id}
-              className={`bg-[#16161f] border-[#2a2a3a] cursor-pointer transition-all hover:border-[#00d4ff]/50 ${
-                activeCategory === cat.id ? 'border-[#00d4ff] shadow-lg shadow-[#00d4ff]/20' : ''
+              className={`bg-[#16161f] border-[#2a2a3a] cursor-pointer transition-all hover:border-[#ff4500]/50 ${
+                activeCategory === cat.id ? 'border-[#ff4500] shadow-lg shadow-[#ff4500]/20' : ''
               }`}
               onClick={() => setActiveCategory(cat.id)}
             >
@@ -1375,7 +1375,7 @@ const MotivationView = ({ user }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
             >
-              <Card className="bg-[#16161f] border-[#2a2a3a] h-full hover:border-[#00d4ff]/30 transition-all group">
+              <Card className="bg-[#16161f] border-[#2a2a3a] h-full hover:border-[#ff4500]/30 transition-all group">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4 mb-4">
                     <div 
@@ -1386,7 +1386,7 @@ const MotivationView = ({ user }) => {
                       <Badge variant="outline" className={`cat-${quote.category} mb-3`}>
                         {quote.category}
                       </Badge>
-                      <blockquote className="text-lg text-[#f0f0f5] font-medium leading-relaxed mb-4 group-hover:text-[#00d4ff] transition-colors">
+                      <blockquote className="text-lg text-[#f0f0f5] font-medium leading-relaxed mb-4 group-hover:text-[#ff4500] transition-colors">
                         "{quote.text}"
                       </blockquote>
                       <p className="text-sm text-[#9494a8]">— {quote.author}</p>
@@ -1416,7 +1416,7 @@ const JournalView = ({ journal, setJournal }) => {
 
   const entryTypes = [
     { id: "gratitude", label: "Gratitude", icon: Star, color: "#ffd43b" },
-    { id: "mission", label: "Daily Mission", icon: Target, color: "#00d4ff" },
+    { id: "mission", label: "Daily Mission", icon: Target, color: "#ff4500" },
     { id: "accomplishment", label: "Accomplishment", icon: Trophy, color: "#00ff88" },
     { id: "diary", label: "Diary", icon: Scroll, color: "#a855f7" },
   ];
@@ -1458,7 +1458,7 @@ const JournalView = ({ journal, setJournal }) => {
         </div>
         <Dialog open={isCreating} onOpenChange={setIsCreating}>
           <DialogTrigger asChild>
-            <Button data-testid="create-journal-btn" className="bg-[#00d4ff] hover:bg-[#00b8e6] text-black">
+            <Button data-testid="create-journal-btn" className="bg-[#ff4500] hover:bg-[#ff5722] text-black">
               <Plus className="w-4 h-4 mr-2" /> New Entry
             </Button>
           </DialogTrigger>
@@ -1475,7 +1475,7 @@ const JournalView = ({ journal, setJournal }) => {
                       key={type.id}
                       type="button"
                       variant="outline"
-                      className={`justify-start ${newEntry.entry_type === type.id ? 'border-[#00d4ff] bg-[#00d4ff]/10' : 'border-[#2a2a3a]'}`}
+                      className={`justify-start ${newEntry.entry_type === type.id ? 'border-[#ff4500] bg-[#ff4500]/10' : 'border-[#2a2a3a]'}`}
                       onClick={() => setNewEntry({ ...newEntry, entry_type: type.id })}
                     >
                       <type.icon className="w-4 h-4 mr-2" style={{ color: type.color }} />
@@ -1501,7 +1501,7 @@ const JournalView = ({ journal, setJournal }) => {
               <Button variant="outline" onClick={() => setIsCreating(false)} className="border-[#2a2a3a] text-[#9494a8]">
                 Cancel
               </Button>
-              <Button data-testid="save-journal-btn" onClick={createEntry} className="bg-[#00d4ff] hover:bg-[#00b8e6] text-black">
+              <Button data-testid="save-journal-btn" onClick={createEntry} className="bg-[#ff4500] hover:bg-[#ff5722] text-black">
                 Save Entry
               </Button>
             </DialogFooter>
@@ -1516,7 +1516,7 @@ const JournalView = ({ journal, setJournal }) => {
           return (
             <Card 
               key={type.id}
-              className={`bg-[#16161f] border-[#2a2a3a] cursor-pointer hover:border-[#00d4ff]/50 ${activeType === type.id ? 'border-[#00d4ff]' : ''}`}
+              className={`bg-[#16161f] border-[#2a2a3a] cursor-pointer hover:border-[#ff4500]/50 ${activeType === type.id ? 'border-[#ff4500]' : ''}`}
               onClick={() => setActiveType(activeType === type.id ? "all" : type.id)}
             >
               <CardContent className="p-4 flex items-center gap-3">
@@ -1641,7 +1641,7 @@ const SkillsView = ({ skills, user }) => {
                 )}
                 
                 <Button 
-                  className={`w-full ${skill.unlocked ? 'bg-[#00d4ff] hover:bg-[#00b8e6] text-black' : 'bg-[#2a2a3a] text-[#5a5a6e] cursor-not-allowed'}`}
+                  className={`w-full ${skill.unlocked ? 'bg-[#ff4500] hover:bg-[#ff5722] text-black' : 'bg-[#2a2a3a] text-[#5a5a6e] cursor-not-allowed'}`}
                   disabled={!skill.unlocked}
                   onClick={() => skill.unlocked && window.open(skill.course_link, '_blank')}
                 >
@@ -1670,7 +1670,7 @@ const LeaderboardView = ({ leaderboard, user }) => {
       </div>
 
       {/* Your Rank Card */}
-      <Card className="bg-gradient-to-r from-[#00d4ff]/20 to-[#00ffc8]/20 border-[#00d4ff]">
+      <Card className="bg-gradient-to-r from-[#ff4500]/20 to-[#ff6b35]/20 border-[#ff4500]">
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -1708,17 +1708,17 @@ const LeaderboardView = ({ leaderboard, user }) => {
                 return (
                   <div 
                     key={hero.id}
-                    className={`leaderboard-row ${rank <= 3 ? 'top-3' : ''} ${isCurrentUser ? 'bg-[#00d4ff]/10 border border-[#00d4ff]' : ''}`}
+                    className={`leaderboard-row ${rank <= 3 ? 'top-3' : ''} ${isCurrentUser ? 'bg-[#ff4500]/10 border border-[#ff4500]' : ''}`}
                   >
                     <div className={`rank-badge ${rank <= 3 ? `rank-${rank}` : 'bg-[#2a2a3a] text-[#9494a8]'} mr-4`}>
                       {rank}
                     </div>
                     <Avatar className="w-10 h-10 mr-3">
                       <AvatarImage src={hero.picture} />
-                      <AvatarFallback className="bg-[#00d4ff] text-black">{hero.name?.[0]}</AvatarFallback>
+                      <AvatarFallback className="bg-[#ff4500] text-black">{hero.name?.[0]}</AvatarFallback>
                     </Avatar>
                     <div className="flex-1">
-                      <p className={`font-medium ${isCurrentUser ? 'text-[#00d4ff]' : 'text-[#f0f0f5]'}`}>
+                      <p className={`font-medium ${isCurrentUser ? 'text-[#ff4500]' : 'text-[#f0f0f5]'}`}>
                         {hero.name} {isCurrentUser && '(You)'}
                       </p>
                       <p className="text-xs text-[#9494a8]">Level {hero.level}</p>
@@ -1812,7 +1812,7 @@ function App() {
     return (
       <div className="min-h-screen bg-[#0a0a0f] flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 rounded-full border-4 border-[#00d4ff] border-t-transparent animate-spin mx-auto mb-4" />
+          <div className="w-16 h-16 rounded-full border-4 border-[#ff4500] border-t-transparent animate-spin mx-auto mb-4" />
           <p className="text-[#9494a8]">Loading Habit Hero...</p>
         </div>
       </div>
