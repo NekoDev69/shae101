@@ -236,15 +236,15 @@ const LandingPage = () => {
               transition={{ duration: 0.6 }}
             >
               <Badge className="bg-[#00d4ff]/10 text-[#00d4ff] border-[#00d4ff]/30 mb-6">
-                <Sparkles className="w-3 h-3 mr-1" /> Level Up Your Life
+                <Sparkles className="w-3 h-3 mr-1" /> Forge Your Dominance
               </Badge>
               <h1 className="text-5xl lg:text-6xl font-bold font-['Space_Grotesk'] text-[#f0f0f5] leading-tight mb-6">
-                Transform Your Life Into An
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00d4ff] to-[#00ffc8]"> Epic Quest</span>
+                Build Your Empire.
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00d4ff] to-[#00ffc8]"> Destroy Weakness.</span>
               </h1>
               <p className="text-lg text-[#9494a8] mb-8 max-w-lg">
-                Gamify your habits, unlock your potential, and become the hero of your own story. 
-                With AI-powered coaching and RPG mechanics, building better habits has never been this rewarding.
+                Turn discipline into a weapon. AI-powered coaching meets RPG-level progression. 
+                Stop making excuses. Start building the life you were meant to dominate.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button 
