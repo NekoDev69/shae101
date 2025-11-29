@@ -43,34 +43,93 @@ class HabitHeroTester:
             self.log(f"❌ Root endpoint error: {str(e)}", "ERROR")
             return False
     
-    def create_test_session(self):
-        """Create a test session for authentication"""
-        self.log("Creating test session...")
+    async def create_test_user_and_session(self):
+        """Create a test user and session directly in the database for testing"""
+        self.log("Creating test user and session...")
         try:
-            # For testing purposes, we'll create a mock session
-            # In a real scenario, this would go through OAuth flow
+            client = AsyncIOMotorClient('mongodb://localhost:27017')
+            db = client['habit_hero_db']
+            
+            # Create test user
+            test_user_id = str(uuid.uuid4())
             test_email = f"test_{uuid.uuid4().hex[:8]}@example.com"
             test_name = "Test User"
             
-            # We'll use a direct approach since we can't easily mock OAuth
-            # Let's try to use the /auth/me endpoint to check if we have any existing session
+            user_data = {
+                "id": test_user_id,
+                "email": test_email,
+                "name": test_name,
+                "picture": None,
+                "goals": "Test goals",
+                "problems": "Test problems",
+                "onboarding_complete": True,
+                "level": 1,
+                "xp": 0,
+                "stats": {
+                    "strength": 0,
+                    "intellect": 0,
+                    "charisma": 0,
+                    "willpower": 0,
+                    "vitality": 0
+                },
+                "streak": 0,
+                "last_active": None,
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }
+            
+            await db.users.insert_one(user_data)
+            
+            # Create session
+            session_token = str(uuid.uuid4())
+            expires_at = (datetime.now(timezone.utc) + timedelta(days=7)).isoformat()
+            
+            session_data = {
+                "id": str(uuid.uuid4()),
+                "user_id": test_user_id,
+                "session_token": session_token,
+                "expires_at": expires_at,
+                "created_at": datetime.now(timezone.utc).isoformat()
+            }
+            
+            await db.user_sessions.insert_one(session_data)
+            
+            # Set session token for requests
+            self.session.headers.update({"Authorization": f"Bearer {session_token}"})
+            self.test_user_id = test_user_id
+            
+            client.close()
+            
+            self.log(f"✅ Created test user: {test_name} ({test_email})")
+            self.log(f"✅ Created session token: {session_token[:20]}...")
+            
+            return True
+            
+        except Exception as e:
+            self.log(f"❌ Test user creation error: {str(e)}", "ERROR")
+            return False
+    
+    def create_test_session(self):
+        """Create a test session for authentication"""
+        self.log("Setting up authentication...")
+        try:
+            # First check if we already have a valid session
             response = self.session.get(f"{self.base_url}/auth/me")
             
-            if response.status_code == 401:
-                self.log("No existing session found, need to authenticate")
-                # For testing, we'll skip auth and note this limitation
-                return False
-            elif response.status_code == 200:
+            if response.status_code == 200:
                 user_data = response.json()
                 self.test_user_id = user_data.get('id')
                 self.log(f"✅ Using existing session for user: {user_data.get('name', 'Unknown')}")
                 return True
+            elif response.status_code == 401:
+                self.log("No existing session found, creating test user...")
+                # Create test user and session
+                return asyncio.run(self.create_test_user_and_session())
             else:
                 self.log(f"❌ Auth check failed: {response.status_code}", "ERROR")
                 return False
                 
         except Exception as e:
-            self.log(f"❌ Session creation error: {str(e)}", "ERROR")
+            self.log(f"❌ Session setup error: {str(e)}", "ERROR")
             return False
     
     def test_auth_endpoints(self):
