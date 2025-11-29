@@ -541,6 +541,9 @@ const Dashboard = ({ user, setUser, onLogout }) => {
               setChatHistory={setChatHistory}
             />
           )}
+          {activeTab === "motivation" && (
+            <MotivationView user={user} />
+          )}
           {activeTab === "journal" && (
             <JournalView 
               journal={journal} 
