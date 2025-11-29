@@ -233,12 +233,12 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Test Motivation tab and quotes API"
-    - "Verify chatbot no longer shows duplicate messages"
-    - "Check all language updates throughout app"
-    - "Validate visual improvements and CSS enhancements"
+    - "Verify new red/orange color scheme displays correctly across all UI elements"
+    - "Confirm app title shows 'Self Accountability System' everywhere"
+    - "Test chatbot onboarding to ensure no duplicate messages"
+    - "Validate chatbot language is professional and charming"
   stuck_tasks: []
-  test_all: true
+  test_all: false
   test_priority: "high_first"
 
 agent_communication:
