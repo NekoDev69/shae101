@@ -250,9 +250,9 @@ const LandingPage = () => {
                 <Button 
                   data-testid="start-journey-btn"
                   onClick={handleLogin}
-                  className="bg-gradient-to-r from-[#C41E3A] to-[#8B4513] text-black font-semibold text-lg px-8 py-6 hover:opacity-90"
+                  className="bg-gradient-to-r from-[#C41E3A] to-[#8B4513] text-white font-semibold text-lg px-8 py-6 hover:opacity-90"
                 >
-                  Start Your Journey <ChevronRight className="ml-2" />
+                  Enter Shae Experience <ChevronRight className="ml-2" />
                 </Button>
               </div>
               
