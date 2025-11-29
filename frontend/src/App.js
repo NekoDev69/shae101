@@ -946,8 +946,8 @@ const QuestsView = ({ tasks, setTasks, refreshUser, setGridData }) => {
     <div data-testid="quests-view" className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold text-[#f0f0f5] font-['Space_Grotesk']">Quest Board</h1>
-          <p className="text-[#9494a8]">Complete quests to earn XP and level up your stats</p>
+          <h1 className="text-3xl font-bold text-[#f0f0f5] font-['Space_Grotesk']">Battle Commands</h1>
+          <p className="text-[#9494a8]">Execute your missions. Crush your targets. Level up or fall behind.</p>
         </div>
         <Dialog open={isCreating} onOpenChange={setIsCreating}>
           <DialogTrigger asChild>
