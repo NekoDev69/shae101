@@ -136,13 +136,19 @@ frontend:
     implemented: true
     working: true
     file: "/app/frontend/src/App.js"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: true
     status_history:
       - working: true
         agent: "main"
         comment: "Fixed onboarding chat by adding initialized state to prevent useEffect from running twice. Messages now appear once."
+      - working: false
+        agent: "user"
+        comment: "User reported chatbot still repeating initial messages twice after login"
+      - working: true
+        agent: "main"
+        comment: "Applied better fix: removed initialized state tracking and processMessage from useEffect dependencies. Changed useEffect to run only once with empty dependency array to prevent double execution in React Strict Mode."
 
   - task: "Update Chatbot Language to Confident/Masculine"
     implemented: true
