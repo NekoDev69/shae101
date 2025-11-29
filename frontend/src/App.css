@@ -413,7 +413,7 @@ h3 {
 
 .hex-stat:hover {
   transform: scale(1.1) rotate(5deg);
-  box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+  box-shadow: 0 0 30px rgba(255, 69, 0, 0.5);
 }
 
 /* Combat-style divider */
