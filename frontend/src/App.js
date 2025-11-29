@@ -1254,6 +1254,161 @@ const MentorView = ({ user, chatHistory, setChatHistory }) => {
 // ==========================================
 // JOURNAL VIEW
 // ==========================================
+
+// ==========================================
+// MOTIVATION VIEW
+// ==========================================
+const MotivationView = ({ user }) => {
+  const [quotes, setQuotes] = useState([]);
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [loading, setLoading] = useState(true);
+  const [dailyQuote, setDailyQuote] = useState(null);
+
+  useEffect(() => {
+    const loadQuotes = async () => {
+      try {
+        const res = await api.get("/motivation");
+        setQuotes(res.data.quotes);
+        // Set random daily quote
+        if (res.data.quotes.length > 0) {
+          const randomQuote = res.data.quotes[Math.floor(Math.random() * res.data.quotes.length)];
+          setDailyQuote(randomQuote);
+        }
+      } catch (err) {
+        console.error("Failed to load quotes:", err);
+        toast.error("Failed to load motivation quotes");
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadQuotes();
+  }, []);
+
+  const categories = [
+    { id: "all", label: "All Weapons", icon: Sword, color: "#00d4ff" },
+    { id: "health", label: "Physical", icon: Dumbbell, color: "#ff6b6b" },
+    { id: "business", label: "Empire", icon: Trophy, color: "#4dabf7" },
+    { id: "mindset", label: "Mental", icon: Brain, color: "#a855f7" },
+  ];
+
+  const filteredQuotes = activeCategory === "all" 
+    ? quotes 
+    : quotes.filter(q => q.category === activeCategory);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-96">
+        <div className="w-16 h-16 rounded-full border-4 border-[#00d4ff] border-t-transparent animate-spin" />
+      </div>
+    );
+  }
+
+  return (
+    <div data-testid="motivation-view" className="space-y-6">
+      <div>
+        <h1 className="text-3xl font-bold text-[#f0f0f5] font-['Space_Grotesk']">Shae's Arsenal</h1>
+        <p className="text-[#9494a8]">Forged from experience. Built for warriors.</p>
+      </div>
+
+      {/* Daily Quote Hero */}
+      {dailyQuote && (
+        <Card className="bg-gradient-to-br from-[#16161f] to-[#1c1c28] border-[#00d4ff] border-2 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#00d4ff] opacity-5 rounded-full blur-3xl" />
+          <CardContent className="p-8 relative z-10">
+            <Badge className="bg-[#00d4ff]/20 text-[#00d4ff] border-[#00d4ff] mb-4">
+              <Sparkles className="w-3 h-3 mr-1" /> Daily Power
+            </Badge>
+            <blockquote className="text-2xl font-bold text-[#f0f0f5] mb-4 leading-relaxed font-['Space_Grotesk']">
+              "{dailyQuote.text}"
+            </blockquote>
+            <div className="flex items-center justify-between">
+              <p className="text-[#00d4ff] font-semibold">— {dailyQuote.author}</p>
+              <Badge variant="outline" className={`cat-${dailyQuote.category}`}>
+                {dailyQuote.category}
+              </Badge>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Category Filter */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {categories.map((cat) => {
+          const count = cat.id === "all" ? quotes.length : quotes.filter(q => q.category === cat.id).length;
+          return (
+            <Card
+              key={cat.id}
+              className={`bg-[#16161f] border-[#2a2a3a] cursor-pointer transition-all hover:border-[#00d4ff]/50 ${
+                activeCategory === cat.id ? 'border-[#00d4ff] shadow-lg shadow-[#00d4ff]/20' : ''
+              }`}
+              onClick={() => setActiveCategory(cat.id)}
+            >
+              <CardContent className="p-4 flex items-center gap-3">
+                <div 
+                  className="w-12 h-12 rounded-lg flex items-center justify-center"
+                  style={{ backgroundColor: `${cat.color}20` }}
+                >
+                  <cat.icon className="w-6 h-6" style={{ color: cat.color }} />
+                </div>
+                <div>
+                  <p className="text-sm text-[#9494a8]">{cat.label}</p>
+                  <p className="text-xl font-bold text-[#f0f0f5]">{count}</p>
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+
+      {/* Quotes Grid */}
+      <div className="grid md:grid-cols-2 gap-4">
+        {filteredQuotes.map((quote, index) => {
+          const categoryColor = 
+            quote.category === "health" ? "#ff6b6b" :
+            quote.category === "business" ? "#4dabf7" :
+            "#a855f7";
+          
+          return (
+            <motion.div
+              key={quote.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.05 }}
+            >
+              <Card className="bg-[#16161f] border-[#2a2a3a] h-full hover:border-[#00d4ff]/30 transition-all group">
+                <CardContent className="p-6">
+                  <div className="flex items-start gap-4 mb-4">
+                    <div 
+                      className="w-3 h-full min-h-[100px] rounded-full"
+                      style={{ backgroundColor: categoryColor }}
+                    />
+                    <div className="flex-1">
+                      <Badge variant="outline" className={`cat-${quote.category} mb-3`}>
+                        {quote.category}
+                      </Badge>
+                      <blockquote className="text-lg text-[#f0f0f5] font-medium leading-relaxed mb-4 group-hover:text-[#00d4ff] transition-colors">
+                        "{quote.text}"
+                      </blockquote>
+                      <p className="text-sm text-[#9494a8]">— {quote.author}</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {filteredQuotes.length === 0 && (
+        <div className="text-center py-12">
+          <Flame className="w-16 h-16 mx-auto text-[#5a5a6e] mb-4" />
+          <p className="text-[#9494a8]">No quotes in this category yet.</p>
+        </div>
+      )}
+    </div>
+  );
+};
+
 const JournalView = ({ journal, setJournal }) => {
   const [activeType, setActiveType] = useState("all");
   const [isCreating, setIsCreating] = useState(false);
