@@ -101,7 +101,8 @@ class HabitHeroTester:
             response = self.session.get(f"{self.base_url}/motivation")
             
             if response.status_code == 401:
-                self.log("⚠️ Motivation API requires authentication - cannot test without valid session")
+                self.log("❌ CRITICAL: Motivation API requires authentication but should be accessible")
+                self.log("This is a critical issue - the motivation quotes should be available to authenticated users")
                 return False
             elif response.status_code == 200:
                 data = response.json()
